@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3557">
+<meta name="description" content="Disco interativo do ciclo das quintas: campo harmônico, progressões, transposição, capotraste e modo treino.">
+<title>Ciclo das Quintas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#17202b; --muted:#5a6572;
+  --navy:#1d3557; --accent:#e63946; --accent-ink:#ffffff;
+  --major:#1d3557; --minor:#457b9d; --dim:#8d99ae;
+  --chip:#eef2f6; --ok:#1b7a43; --bad:#c1121f; --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#10151c; --card:#1a222d; --ink:#eef2f6; --muted:#a7b3c0;
+    --chip:#232f3d; --major:#2c4a73; --minor:#3d6b8f; --dim:#5c6b7d; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:10px 0 4px}
+h1{margin:0;font-size:1.7rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){h1{color:#a8c6e8}}
+header p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+.hint{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+#disk-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+#disk{width:min(92vw,440px);height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#disk:active{cursor:grabbing}
+#disk text{pointer-events:none;font-weight:700}
+.key-nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+button,select,input[type=text]{font:inherit;color:inherit}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer;font-weight:600}
+.btn.secondary{background:var(--chip);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+#key-title{font-size:1.35rem;font-weight:800;text-align:center;margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:12px;padding:10px 12px;min-width:76px;text-align:center}
+.chip .deg{display:block;font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.chip .chord{display:block;font-size:1.25rem;font-weight:800}
+.chip.tonic{outline:3px solid var(--accent)}
+.prog{border-top:1px solid var(--chip);padding:10px 0}
+.prog:first-of-type{border-top:0}
+.prog .name{font-weight:700}
+.prog .chords{font-size:1.2rem;font-weight:800;letter-spacing:.02em}
+.prog .degs{color:var(--muted);font-size:.9rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:12px;border:2px solid var(--chip);border-radius:12px;background:var(--card);min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.output{background:var(--chip);border-radius:12px;padding:14px;font-size:1.2rem;font-weight:800;word-break:break-word;min-height:56px;margin-top:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--chip)}
+th{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+.quiz-q{font-size:1.3rem;font-weight:800;text-align:center;margin:8px 0 14px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opts button{padding:16px;font-size:1.2rem;font-weight:800;border-radius:12px;border:2px solid var(--chip);background:var(--card);cursor:pointer;min-height:60px}
+.quiz-opts button.correct{background:var(--ok);color:#fff;border-color:var(--ok)}
+.quiz-opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.score{text-align:center;color:var(--muted);margin-top:12px;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>🎼 Ciclo das Quintas</h1>
+  <p>O disquinho, agora no celular: gire, toque num tom e veja o campo harmônico.</p>
+</header>
+
+<section class="card" aria-label="Disco do ciclo das quintas">
+  <div id="key-title" aria-live="polite"></div>
+  <div id="disk-wrap">
+    <svg id="disk" viewBox="0 0 400 400" role="img" aria-label="Disco giratório do ciclo das quintas. Use os botões anterior e próximo ou toque em um tom."></svg>
+    <div class="key-nav">
+      <button class="btn secondary" id="prev-key" type="button">◀ Quinta abaixo</button>
+      <button class="btn secondary" id="next-key" type="button">Quinta acima ▶</button>
+    </div>
+    <p class="hint">Arraste o disco ou toque em um tom. Maiores por fora, menores relativos no meio, diminuto por dentro — igual ao disquinho físico. O tom no topo é a tônica (I); à esquerda fica o IV e à direita o V.</p>
+  </div>
+</section>
+
+<section class="card" aria-label="Campo harmônico">
+  <h2>Campo harmônico</h2>
+  <div class="chips" id="field"></div>
+  <p class="hint" id="relative-note"></p>
+</section>
+
+<section class="card" aria-label="Progressões prontas">
+  <h2>Progressões prontas neste tom</h2>
+  <div id="progressions"></div>
+</section>
+
+<section class="card" aria-label="Capotraste">
+  <h2>Capotraste</h2>
+  <p class="hint">Desenhos confortáveis no violão para tocar neste tom, e em qual casa vai o capo. Capo 0 = sem capotraste.</p>
+  <table>
+    <thead><tr><th>Desenho</th><th>Capo</th><th>Soa</th></tr></thead>
+    <tbody id="capo-body"></tbody>
+  </table>
+</section>
+
+<section class="card" aria-label="Transpor acordes">
+  <h2>Transpor acordes</h2>
+  <label for="transpose-input">Sequência de acordes</label>
+  <input type="text" id="transpose-input" value="C G Am F" autocomplete="off" spellcheck="false">
+  <div class="row">
+    <div>
+      <label for="from-key">Tom de origem</label>
+      <select id="from-key"></select>
+    </div>
+    <div>
+      <label for="to-key">Tom de destino</label>
+      <select id="to-key"></select>
+    </div>
+  </div>
+  <div class="output" id="transpose-output" aria-live="polite"></div>
+  <p class="hint">Aceita sufixos como m, 7, maj7, sus4, add9 e baixo com barra (ex.: G/B). Barras de compasso e hífens são preservados.</p>
+</section>
+
+<section class="card" aria-label="Modo treino">
+  <h2>Modo treino 🎯</h2>
+  <p class="hint">Pra memorizar o ciclo nas sessões de estudo: responda qual é o acorde do grau sorteado.</p>
+  <div class="quiz-q" id="quiz-question"></div>
+  <div class="quiz-opts" id="quiz-options"></div>
+  <div class="score" id="quiz-score" aria-live="polite"></div>
+  <p style="text-align:center"><button class="btn" id="quiz-next" type="button">Próxima pergunta</button></p>
+</section>
+
+<footer>Feito para estudar teoria sem depender de sinal: depois de aberto uma vez, funciona offline. Adicione à tela inicial para instalar como app.</footer>
+</main>
+
+<script>
+"use strict";
+/* ---------- Teoria musical ---------- */
+// Ordem do ciclo das quintas. pc = classe de altura (C=0). field = campo harmônico maior I ii iii IV V vi vii°
+const KEYS = [
+  {name:"C",  pc:0,  flat:false, field:["C","Dm","Em","F","G","Am","B°"]},
+  {name:"G",  pc:7,  flat:false, field:["G","Am","Bm","C","D","Em","F#°"]},
+  {name:"D",  pc:2,  flat:false, field:["D","Em","F#m","G","A","Bm","C#°"]},
+  {name:"A",  pc:9,  flat:false, field:["A","Bm","C#m","D","E","F#m","G#°"]},
+  {name:"E",  pc:4,  flat:false, field:["E","F#m","G#m","A","B","C#m","D#°"]},
+  {name:"B",  pc:11, flat:false, field:["B","C#m","D#m","E","F#","G#m","A#°"]},
+  // F# maior tem E#° como vii° (E# = F). Grafia teoricamente correta, mantida de propósito.
+  {name:"F#", pc:6,  flat:false, field:["F#","G#m","A#m","B","C#","D#m","E#°"]},
+  {name:"Db", pc:1,  flat:true,  field:["Db","Ebm","Fm","Gb","Ab","Bbm","C°"]},
+  {name:"Ab", pc:8,  flat:true,  field:["Ab","Bbm","Cm","Db","Eb","Fm","G°"]},
+  {name:"Eb", pc:3,  flat:true,  field:["Eb","Fm","Gm","Ab","Bb","Cm","D°"]},
+  {name:"Bb", pc:10, flat:true,  field:["Bb","Cm","Dm","Eb","F","Gm","A°"]},
+  {name:"F",  pc:5,  flat:true,  field:["F","Gm","Am","Bb","C","Dm","E°"]}
+];
+const DEGREES = ["I","ii","iii","IV","V","vi","vii°"];
+const SHARP_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FLAT_NAMES  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const NOTE_PC = {C:0,"B#":0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,Fb:4,"E#":5,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,Cb:11};
+
+const PROGRESSIONS = [
+  {name:"Louvor clássico", degrees:[0,4,5,3]},
+  {name:"Pop / worship invertido", degrees:[5,3,0,4]},
+  {name:"Cadência perfeita preparada", degrees:[1,4,0]},
+  {name:"Doo-wop / anos 50", degrees:[0,5,3,4]},
+  {name:"Andaluz menor (começa no vi)", degrees:[5,4,3,4]},
+  {name:"Subida emocional", degrees:[3,4,5,4]}
+];
+
+function keyByName(name){ return KEYS.find(k=>k.name===name) || KEYS[0]; }
+function fieldOf(keyName){ return keyByName(keyName).field.slice(); }
+function progressionChords(keyName, prog){
+  const f = fieldOf(keyName);
+  return prog.degrees.map(d=>f[d]);
+}
+// Desenhos confortáveis no violão (tom do desenho) em ordem de conforto típico
+const SHAPES = [{name:"G",pc:7},{name:"C",pc:0},{name:"D",pc:2},{name:"A",pc:9},{name:"E",pc:4}];
+function capoSuggestions(keyName){
+  const key = keyByName(keyName);
+  return SHAPES.map((s,i)=>({shape:s.name, capo:(key.pc - s.pc + 12)%12, order:i, sounds:key.name}))
+    .filter(x=>x.capo<=7)
+    .sort((a,b)=> a.capo-b.capo || a.order-b.order)
+    .map(({shape,capo,sounds})=>({shape,capo,sounds}));
+}
+function transposeNote(note, semitones, preferFlat){
+  const pc = NOTE_PC[note];
+  if(pc===undefined) return note;
+  const names = preferFlat ? FLAT_NAMES : SHARP_NAMES;
+  return names[(pc + semitones % 12 + 12)%12];
+}
+function transposeChord(token, semitones, preferFlat){
+  const m = token.match(/^([A-G](?:#|b)?)([^/]*)(?:\/([A-G](?:#|b)?))?$/);
+  if(!m) return token;
+  let out = transposeNote(m[1], semitones, preferFlat) + (m[2]||"");
+  if(m[3]) out += "/" + transposeNote(m[3], semitones, preferFlat);
+  return out;
+}
+function transposeSequence(text, fromName, toName){
+  const from = keyByName(fromName), to = keyByName(toName);
+  const semis = (to.pc - from.pc + 12)%12;
+  return text.split(/(\s+|\||-)/).map(part=>{
+    if(!part || /^(\s+|\||-)$/.test(part)) return part;
+    return transposeChord(part, semis, to.flat);
+  }).join("");
+}
+
+/* ---------- Estado e disco ---------- */
+let selected = 0; // índice em KEYS (0 = C)
+const disk = document.getElementById("disk");
+const NS = "http://www.w3.org/2000/svg";
+function polar(cx,cy,r,deg){ const a=(deg-90)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+function sector(cx,cy,r0,r1,a0,a1){
+  const [x0,y0]=polar(cx,cy,r1,a0),[x1,y1]=polar(cx,cy,r1,a1),[x2,y2]=polar(cx,cy,r0,a1),[x3,y3]=polar(cx,cy,r0,a0);
+  return `M${x0} ${y0} A${r1} ${r1} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 0 0 ${x3} ${y3} Z`;
+}
+const RINGS = [
+  {r0:138,r1:192,fill:"var(--major)",text:"#fff",size:30,label:k=>k.field[0]},        // maior (I do segmento)
+  {r0:92, r1:136,fill:"var(--minor)",text:"#fff",size:21,label:k=>k.field[5]},        // menor relativo (vi)
+  {r0:52, r1:90, fill:"var(--dim)",  text:"#fff",size:17,label:k=>k.field[6]}         // diminuto (vii°)
+];
+let diskGroup=null;
+function buildDisk(){
+  disk.innerHTML="";
+  diskGroup=document.createElementNS(NS,"g");
+  diskGroup.style.transition="transform .45s cubic-bezier(.2,.8,.25,1)";
+  diskGroup.style.transformOrigin="200px 200px";
+  KEYS.forEach((key,i)=>{
+    const a0=i*30-15, a1=i*30+15;
+    RINGS.forEach(ring=>{
+      const p=document.createElementNS(NS,"path");
+      p.setAttribute("d",sector(200,200,ring.r0,ring.r1,a0,a1));
+      p.setAttribute("fill",ring.fill);
+      p.setAttribute("stroke","var(--bg)"); p.setAttribute("stroke-width","2");
+      p.dataset.keyIndex=i; p.style.cursor="pointer";
+      diskGroup.appendChild(p);
+      const [tx,ty]=polar(200,200,(ring.r0+ring.r1)/2,i*30);
+      const t=document.createElementNS(NS,"text");
+      t.setAttribute("x",tx); t.setAttribute("y",ty);
+      t.setAttribute("text-anchor","middle"); t.setAttribute("dominant-baseline","central");
+      t.setAttribute("fill",ring.text); t.setAttribute("font-size",ring.size);
+      t.textContent=ring.label(key);
+      diskGroup.appendChild(t);
+    });
+  });
+  disk.appendChild(diskGroup);
+  // Marcador fixo no topo + graus da janela (IV | I | V)
+  const marker=document.createElementNS(NS,"path");
+  marker.setAttribute("d","M186 2 L214 2 L200 24 Z");
+  marker.setAttribute("fill","var(--accent)");
+  disk.appendChild(marker);
+  [["IV",-30],["I",0],["V",30]].forEach(([deg,ang])=>{
+    const [x,y]=polar(200,200,196,ang);
+    const t=document.createElementNS(NS,"text");
+    t.setAttribute("x",x); t.setAttribute("y",y-2);
+    t.setAttribute("text-anchor","middle"); t.setAttribute("dominant-baseline","central");
+    t.setAttribute("fill","var(--accent)"); t.setAttribute("font-size","15");
+    t.textContent=deg; disk.appendChild(t);
+  });
+  const hub=document.createElementNS(NS,"circle");
+  hub.setAttribute("cx",200); hub.setAttribute("cy",200); hub.setAttribute("r",46);
+  hub.setAttribute("fill","var(--card)"); hub.setAttribute("stroke","var(--chip)"); hub.setAttribute("stroke-width","2");
+  disk.appendChild(hub);
+  const hubText=document.createElementNS(NS,"text");
+  hubText.setAttribute("id","hub-text");
+  hubText.setAttribute("x",200); hubText.setAttribute("y",200);
+  hubText.setAttribute("text-anchor","middle"); hubText.setAttribute("dominant-baseline","central");
+  hubText.setAttribute("fill","var(--ink)"); hubText.setAttribute("font-size","30");
+  disk.appendChild(hubText);
+}
+function render(){
+  const key=KEYS[selected];
+  diskGroup.style.transform=`rotate(${-selected*30}deg)`;
+  document.getElementById("hub-text").textContent=key.name;
+  document.getElementById("key-title").textContent=`Tom de ${key.name} maior`;
+  document.getElementById("field").innerHTML=key.field.map((chord,i)=>
+    `<div class="chip${i===0?" tonic":""}"><span class="deg">${DEGREES[i]}</span><span class="chord">${chord}</span></div>`).join("");
+  document.getElementById("relative-note").textContent=
+    `Relativo menor: ${key.field[5]} — usa os mesmos acordes. Vizinhos no ciclo: ${KEYS[(selected+11)%12].name} (IV) e ${KEYS[(selected+1)%12].name} (V).`;
+  document.getElementById("progressions").innerHTML=PROGRESSIONS.map(p=>
+    `<div class="prog"><div class="name">${p.name}</div><div class="chords">${progressionChords(key.name,p).join(" – ")}</div><div class="degs">${p.degrees.map(d=>DEGREES[d]).join(" – ")}</div></div>`).join("");
+  document.getElementById("capo-body").innerHTML=capoSuggestions(key.name).map(s=>
+    `<tr><td><strong>${s.shape}</strong></td><td>${s.capo===0?"sem capo":s.capo+"ª casa"}</td><td>${s.sounds}</td></tr>`).join("");
+}
+function select(i){ selected=((i%12)+12)%12; render(); }
+document.getElementById("prev-key").addEventListener("click",()=>select(selected-1));
+document.getElementById("next-key").addEventListener("click",()=>select(selected+1));
+
+// Toque em um segmento + arrastar para girar
+let drag=null;
+function angleOf(ev){
+  const r=disk.getBoundingClientRect();
+  const x=ev.clientX-(r.left+r.width/2), y=ev.clientY-(r.top+r.height/2);
+  return Math.atan2(y,x)*180/Math.PI;
+}
+disk.addEventListener("pointerdown",ev=>{
+  drag={start:angleOf(ev), moved:0, target:ev.target};
+  disk.setPointerCapture(ev.pointerId);
+});
+disk.addEventListener("pointermove",ev=>{
+  if(!drag) return;
+  let d=angleOf(ev)-drag.start;
+  if(d>180)d-=360; if(d<-180)d+=360;
+  drag.moved=d;
+  diskGroup.style.transition="none";
+  diskGroup.style.transform=`rotate(${-selected*30+d}deg)`;
+});
+disk.addEventListener("pointerup",ev=>{
+  if(!drag) return;
+  const d=drag.moved, target=drag.target;
+  drag=null;
+  diskGroup.style.transition="transform .45s cubic-bezier(.2,.8,.25,1)";
+  if(Math.abs(d)<6){
+    // toque: seleciona o segmento tocado
+    if(target && target.dataset && target.dataset.keyIndex!==undefined){
+      select(parseInt(target.dataset.keyIndex,10)); return;
+    }
+    render(); return;
+  }
+  select(selected-Math.round(d/30));
+});
+disk.addEventListener("pointercancel",()=>{ drag=null; render(); });
+
+/* ---------- Transpor ---------- */
+const fromSel=document.getElementById("from-key"), toSel=document.getElementById("to-key");
+KEYS.forEach(k=>{
+  fromSel.add(new Option(k.name,k.name));
+  toSel.add(new Option(k.name,k.name));
+});
+fromSel.value="C"; toSel.value="G";
+function renderTranspose(){
+  const text=document.getElementById("transpose-input").value;
+  document.getElementById("transpose-output").textContent=
+    transposeSequence(text,fromSel.value,toSel.value) || "—";
+}
+["transpose-input","from-key","to-key"].forEach(id=>
+  document.getElementById(id).addEventListener("input",renderTranspose));
+
+/* ---------- Modo treino ---------- */
+let quiz={key:null,degree:0,answer:"",score:0,total:0,streak:0,locked:false};
+function newQuiz(){
+  quiz.key=KEYS[Math.floor(Math.random()*12)];
+  quiz.degree=Math.floor(Math.random()*7);
+  quiz.answer=quiz.key.field[quiz.degree];
+  quiz.locked=false;
+  document.getElementById("quiz-question").textContent=
+    `Qual é o ${DEGREES[quiz.degree]} de ${quiz.key.name} maior?`;
+  const opts=new Set([quiz.answer]);
+  while(opts.size<4){
+    const k=KEYS[Math.floor(Math.random()*12)];
+    opts.add(k.field[Math.floor(Math.random()*7)]);
+  }
+  const shuffled=[...opts].sort(()=>Math.random()-0.5);
+  document.getElementById("quiz-options").innerHTML=shuffled.map(o=>
+    `<button type="button" data-opt="${o}">${o}</button>`).join("");
+  document.querySelectorAll("#quiz-options button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(quiz.locked) return;
+      quiz.locked=true; quiz.total++;
+      if(btn.dataset.opt===quiz.answer){
+        quiz.score++; quiz.streak++; btn.classList.add("correct");
+      }else{
+        quiz.streak=0; btn.classList.add("wrong");
+        document.querySelectorAll("#quiz-options button").forEach(b=>{
+          if(b.dataset.opt===quiz.answer) b.classList.add("correct");
+        });
+      }
+      renderScore();
+    });
+  });
+  renderScore();
+}
+function renderScore(){
+  document.getElementById("quiz-score").textContent=
+    quiz.total?`Placar: ${quiz.score}/${quiz.total} · sequência de ${quiz.streak} acerto${quiz.streak===1?"":"s"}`:"";
+}
+document.getElementById("quiz-next").addEventListener("click",newQuiz);
+
+/* ---------- Início + PWA ---------- */
+buildDisk(); render(); renderTranspose(); newQuiz();
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+// API para testes automatizados
+window.Ciclo={KEYS,DEGREES,PROGRESSIONS,fieldOf,progressionChords,capoSuggestions,transposeChord,transposeSequence,select,getSelected:()=>selected};
+</script>
+</body>
+</html>

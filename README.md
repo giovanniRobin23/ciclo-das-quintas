@@ -6,18 +6,31 @@ Versão web do disquinho físico do ciclo das quintas: um app de arquivo único,
 
 ## O que ele faz
 
-- **Disco giratório** — arraste ou toque em um tom para girar o ciclo. Maiores por fora, menores relativos no meio e diminuto por dentro, igual ao disco físico. O tom no topo é a tônica (I); à esquerda fica o IV e à direita o V.
-- **Campo harmônico** — os 7 acordes do tom (I, ii, iii, IV, V, vi, vii°) e o relativo menor.
+- **Disco giratório com graus** — arraste ou toque em um tom para girar o ciclo. Maiores por fora, menores relativos no meio e diminuto por dentro, igual ao disco físico. Os 7 acordes do campo harmônico do tom selecionado ficam acesos com um selinho de grau (I, ii, iii, IV, V, vi, vii°); o resto do disco apaga. Os nomes e selinhos ficam sempre em pé ao girar. Uma legenda embaixo do disco explica o papel de cada grau.
+- **Campo harmônico + diagramas de acordes** — toque em qualquer acorde do campo (ou das progressões) para ver o desenho dos dedos no violão: cordas, casas, pestana, cordas soltas (○) e presas (✕). Acordes abertos conhecidos usam o desenho clássico; os demais usam formas móveis com pestana (forma de E ou de A; diminuto móvel com raiz na 5ª corda).
 - **Progressões prontas** — I–V–vi–IV, vi–IV–I–V, ii–V–I e outras, já traduzidas para o tom escolhido.
 - **Capotraste** — desenhos confortáveis no violão (G, C, D, A, E) e em qual casa vai o capo para soar no tom.
+- **Escala pentatônica no braço** — pentatônica maior ou menor do tom selecionado desenhada no braço inteiro (casas 0–12, afinação padrão E A D G B e), com a tônica em destaque.
+- **Metrônomo** — 40–220 BPM com slider, botões ±5 e tap tempo; compassos 2/4, 3/4, 4/4 e 6/8 (acentos no 1 e no 4); subdivisão em colcheias; indicador visual do tempo e clique via WebAudio com agendamento preciso.
+- **Afinador pelo microfone** — detecção de pitch por autocorrelação, nota mais próxima, desvio em cents com medidor visual e referência das 6 cordas. O áudio é analisado só no aparelho; nada é enviado. A precisão depende do ambiente e do microfone — ambiente silencioso ajuda.
 - **Transpor acordes** — cole uma sequência (ex.: `C G Am F`), escolha origem e destino e receba transposta. Aceita sufixos como `m`, `7`, `maj7`, `sus4`, `add9` e baixo com barra (ex.: `G/B`).
-- **Modo treino** — sorteia um tom e um grau ("qual é o V de G?") com alternativas e placar, para memorizar o ciclo.
-- **Offline / instalável (PWA)** — service worker + manifest; adicione à tela inicial do celular.
+- **Transpor cifra inteira** — cole a cifra com acordes sobre a letra e transponha tudo de uma vez, com botão de copiar. Heurística conservadora: só são transpostos os acordes entre colchetes (`[C]amor`) e os tokens de linhas predominantemente de acordes; linhas de letra ficam intactas, mesmo começando com "A" ou "E". Confira o resultado em cifras muito bagunçadas.
+- **Treino de ouvido** — ouça a tônica (I) e depois um acorde sorteado do campo harmônico do tom selecionado e adivinhe o grau, com alternativas, placar e botão para ouvir de novo.
+- **Treino de graus** — sorteia um tom e um grau ("qual é o V de G?") com alternativas e placar, para memorizar o ciclo.
+- **Offline / instalável (PWA)** — service worker + manifest; adicione à tela inicial do celular. Metrônomo, treinos e transposições funcionam offline; o afinador pede permissão de microfone na hora do uso.
 
-## Nota de teoria
+## Notas de teoria
 
 O ciclo segue C → G → D → A → E → B → F# → Db → Ab → Eb → Bb → F.
-Em F# maior, o vii° é grafado **E#°** (E# soa como F), que é a grafia teoricamente correta do campo harmônico.
+Em F# maior, o vii° é grafado **E#°** (E# soa como F), que é a grafia teoricamente correta do campo harmônico; o diagrama mostra o desenho de F° com essa observação.
+No disco, o casamento grau↔segmento é por classe de altura e qualidade, então enarmonias (ex.: Gb do tom de Db aparecendo no segmento F#) recebem o selinho correto.
+
+## Limitações honestas
+
+- Diagramas mostram uma posição por acorde (a mais comum/confortável para iniciante), não todas as inversões e voicings possíveis.
+- A transposição usa grafia por sustenido/bemol do tom de destino; pode gerar grafias enarmônicas aceitáveis, nem sempre a "de livro". Campo harmônico e progressões têm grafia correta por tom.
+- O afinador é uma ajuda prática, não um afinador profissional: ruído ambiente, cordas velhas e microfones fracos afetam a leitura.
+- Os placares dos treinos não persistem entre sessões.
 
 ## Como publicar (GitHub Pages)
 

@@ -1,5 +1,5 @@
-const CACHE = "ciclo-das-quintas-v3";
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-maskable.svg"];
+const CACHE = "ciclo-das-quintas-v4";
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-maskable.svg", "robin.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -1,1 +1,25 @@
-{"background_color":"#f4f1ea","description":"Disco interativo do ciclo das quintas: campo harmônico, progressões, transposição, capotraste e modo treino.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"icon-maskable.svg","type":"image/svg+xml"}],"lang":"pt-BR","name":"Ciclo das Quintas","scope":".","short_name":"Ciclo 5as","start_url":".","theme_color":"#1d3557"}
+{
+  "background_color": "#f4f1ea",
+  "description": "Canivete Suíço do Gio: kit do músico com ciclo das quintas, campo harmônico, progressões, diagramas, metrônomo, afinador, escalas, transposição e treinos. Mascote: Robin, o passarinho.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon-maskable.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Canivete Suíço do Gio",
+  "scope": ".",
+  "short_name": "Canivete do Gio",
+  "start_url": ".",
+  "theme_color": "#1d3557"
+}

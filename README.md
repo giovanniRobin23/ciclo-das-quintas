@@ -1,6 +1,8 @@
-# 🎼 Ciclo das Quintas
+# 🐦 Canivete Suíço do Gio
 
-Versão web do disquinho físico do ciclo das quintas: um app de arquivo único, sem backend e sem dependências, pensado para celular e para funcionar offline depois de aberto uma vez.
+O kit do músico do Gio no celular — nasceu como a versão web do disquinho físico do ciclo das quintas e virou um canivete suíço de ferramentas, com o **Robin** (passarinho de peito vermelho e palheta na asa) de mascote. App de arquivo único, sem backend e sem dependências, pensado para celular e para funcionar offline depois de aberto uma vez.
+
+> O nome do app mudou, mas o repositório e a URL continuam `ciclo-das-quintas`, para não quebrar o link já salvo/instalado.
 
 **Site (GitHub Pages):** https://giovannirobin23.github.io/ciclo-das-quintas/
 
@@ -12,7 +14,7 @@ Versão web do disquinho físico do ciclo das quintas: um app de arquivo único,
 - **Capotraste** — desenhos confortáveis no violão (G, C, D, A, E) e em qual casa vai o capo para soar no tom.
 - **Escala pentatônica no braço** — pentatônica maior ou menor do tom selecionado desenhada no braço inteiro (casas 0–12, afinação padrão E A D G B e), com a tônica em destaque.
 - **Metrônomo** — 40–220 BPM com slider, botões ±5 e tap tempo; compassos 2/4, 3/4, 4/4 e 6/8 (acentos no 1 e no 4); subdivisão em colcheias; indicador visual do tempo e clique via WebAudio com agendamento preciso.
-- **Afinador pelo microfone** — detecção de pitch por autocorrelação, nota mais próxima, desvio em cents com medidor visual e referência das 6 cordas. O áudio é analisado só no aparelho; nada é enviado. A precisão depende do ambiente e do microfone — ambiente silencioso ajuda.
+- **Afinador pelo microfone** — detecção de pitch por autocorrelação com leitura estabilizada (mediana + suavização, histerese na troca de nota e descarte de frames fracos/inconfiáveis, para a nota não ficar pulando), nota mais próxima, desvio em cents com medidor visual e referência das 6 cordas. O áudio é analisado só no aparelho; nada é enviado. A precisão depende do ambiente e do microfone — ambiente silencioso ajuda.
 - **Transpor acordes** — cole uma sequência (ex.: `C G Am F`), escolha origem e destino e receba transposta. Aceita sufixos como `m`, `7`, `maj7`, `sus4`, `add9` e baixo com barra (ex.: `G/B`).
 - **Transpor cifra inteira** — cole a cifra com acordes sobre a letra e transponha tudo de uma vez, com botão de copiar. Heurística conservadora: só são transpostos os acordes entre colchetes (`[C]amor`) e os tokens de linhas predominantemente de acordes; linhas de letra ficam intactas, mesmo começando com "A" ou "E". Confira o resultado em cifras muito bagunçadas.
 - **Treino de ouvido** — ouça a tônica (I) e depois um acorde sorteado do campo harmônico do tom selecionado e adivinhe o grau, com alternativas, placar e botão para ouvir de novo.
@@ -44,6 +46,7 @@ No disco, o casamento grau↔segmento é por classe de altura e qualidade, entã
 - `index.html` — o app inteiro (HTML, CSS e JS em um arquivo só)
 - `manifest.webmanifest` — manifesto PWA
 - `sw.js` — service worker (cache offline)
-- `icon.svg` / `icon-maskable.svg` — ícones
+- `robin.svg` — o mascote Robin (arte original em SVG)
+- `icon.svg` / `icon-maskable.svg` — ícones do PWA com o mascote
 
 Sem build, sem dependências: é só servir a pasta.

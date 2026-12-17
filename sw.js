@@ -1,4 +1,4 @@
-const CACHE = "ciclo-das-quintas-v1";
+const CACHE = "ciclo-das-quintas-v2";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-maskable.svg"];
 
 self.addEventListener("install", (event) => {

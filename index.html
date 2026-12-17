@@ -220,8 +220,15 @@ const RINGS = [
   {r0:52, r1:90, fill:"var(--dim)",  text:"#fff",size:17,label:k=>k.field[6]}         // diminuto (vii°)
 ];
 let diskGroup=null;
+let diskLabels=[];
+function setDiskRotation(deg,animate=true){
+  const tr=animate?"transform .45s cubic-bezier(.2,.8,.25,1)":"none";
+  diskGroup.style.transition=tr;
+  diskGroup.style.transform=`rotate(${deg}deg)`;
+  diskLabels.forEach(t=>{ t.style.transition=tr; t.style.transform=`rotate(${-deg}deg)`; });
+}
 function buildDisk(){
-  disk.innerHTML="";
+  disk.innerHTML=""; diskLabels=[];
   diskGroup=document.createElementNS(NS,"g");
   diskGroup.style.transition="transform .45s cubic-bezier(.2,.8,.25,1)";
   diskGroup.style.transformOrigin="200px 200px";
@@ -240,6 +247,8 @@ function buildDisk(){
       t.setAttribute("text-anchor","middle"); t.setAttribute("dominant-baseline","central");
       t.setAttribute("fill",ring.text); t.setAttribute("font-size",ring.size);
       t.textContent=ring.label(key);
+      t.style.transformBox="fill-box"; t.style.transformOrigin="center";
+      diskLabels.push(t);
       diskGroup.appendChild(t);
     });
   });
@@ -270,7 +279,7 @@ function buildDisk(){
 }
 function render(){
   const key=KEYS[selected];
-  diskGroup.style.transform=`rotate(${-selected*30}deg)`;
+  setDiskRotation(-selected*30);
   document.getElementById("hub-text").textContent=key.name;
   document.getElementById("key-title").textContent=`Tom de ${key.name} maior`;
   document.getElementById("field").innerHTML=key.field.map((chord,i)=>
@@ -302,14 +311,12 @@ disk.addEventListener("pointermove",ev=>{
   let d=angleOf(ev)-drag.start;
   if(d>180)d-=360; if(d<-180)d+=360;
   drag.moved=d;
-  diskGroup.style.transition="none";
-  diskGroup.style.transform=`rotate(${-selected*30+d}deg)`;
+  setDiskRotation(-selected*30+d,false);
 });
 disk.addEventListener("pointerup",ev=>{
   if(!drag) return;
   const d=drag.moved, target=drag.target;
   drag=null;
-  diskGroup.style.transition="transform .45s cubic-bezier(.2,.8,.25,1)";
   if(Math.abs(d)<6){
     // toque: seleciona o segmento tocado
     if(target && target.dataset && target.dataset.keyIndex!==undefined){

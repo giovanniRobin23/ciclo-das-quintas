@@ -1,14 +1,14 @@
 # 🐦 Canivete Suíço do Gio
 
-O kit do músico do Gio no celular — nasceu como a versão web do disquinho físico do ciclo das quintas e virou um canivete suíço de ferramentas, com o **Robin** (passarinho de peito vermelho e palheta na asa) de mascote. App de arquivo único, sem backend e sem dependências, pensado para celular e para funcionar offline depois de aberto uma vez.
+Um kit gratuito de ferramentas para músicos iniciantes e intermediários, direto no celular e sem precisar de conta — do ciclo das quintas ao afinador, com o **Robin** (passarinho de peito vermelho e palheta na asa) de mascote. App de arquivo único, sem backend e sem dependências, pensado para celular, para compartilhar com amigos músicos e para funcionar offline depois de aberto uma vez. Use o menu **Ferramentas** no topo para pular direto para cada recurso.
 
-> O nome do app mudou, mas o repositório e a URL continuam `ciclo-das-quintas`, para não quebrar o link já salvo/instalado.
+> O repositório e a URL se chamam `ciclo-das-quintas` — é o endereço público do app, pode compartilhar à vontade.
 
 **Site (GitHub Pages):** https://giovannirobin23.github.io/ciclo-das-quintas/
 
 ## O que ele faz
 
-- **Disco giratório com graus** — arraste ou toque em um tom para girar o ciclo. Maiores por fora, menores relativos no meio e diminuto por dentro, igual ao disco físico. Os 7 acordes do campo harmônico do tom selecionado ficam acesos com um selinho de grau (I, ii, iii, IV, V, vi, vii°); o resto do disco apaga. Os nomes e selinhos ficam sempre em pé ao girar. Uma legenda embaixo do disco explica o papel de cada grau.
+- **Disco giratório com graus** — arraste ou toque em um tom para girar o ciclo. Maiores por fora, menores relativos no meio e diminuto por dentro. Os 7 acordes do campo harmônico do tom selecionado ficam acesos com um selinho de grau (I, ii, iii, IV, V, vi, vii°); o resto do disco apaga. Os nomes e selinhos ficam sempre em pé ao girar. Uma legenda embaixo do disco explica o papel de cada grau.
 - **Campo harmônico + diagramas de acordes** — toque em qualquer acorde do campo (ou das progressões) para ver o desenho dos dedos no violão: cordas, casas, pestana, cordas soltas (○) e presas (✕). Acordes abertos conhecidos usam o desenho clássico; os demais usam formas móveis com pestana (forma de E ou de A; diminuto móvel com raiz na 5ª corda).
 - **Progressões prontas** — I–V–vi–IV, vi–IV–I–V, ii–V–I e outras, já traduzidas para o tom escolhido.
 - **Capotraste** — desenhos confortáveis no violão (G, C, D, A, E) e em qual casa vai o capo para soar no tom.

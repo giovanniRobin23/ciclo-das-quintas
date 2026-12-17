@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d3557">
-<meta name="description" content="Canivete Suíço do Gio: kit do músico com ciclo das quintas, campo harmônico com graus, diagramas de acordes, metrônomo, afinador, escalas, transposição de cifra e treinos. Mascote: Robin, o passarinho.">
+<meta name="description" content="Kit gratuito de ferramentas para músicos iniciantes e intermediários: ciclo das quintas, campo harmônico com graus, diagramas de acordes, progressões, capotraste, escalas, metrônomo, afinador, transposição de cifra e treinos de ouvido e graus. Funciona offline depois de aberto uma vez.">
 <title>Canivete Suíço do Gio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -28,8 +28,18 @@ header{text-align:center;padding:10px 0 4px}
 h1{margin:0;font-size:1.7rem;color:var(--navy)}
 @media (prefers-color-scheme: dark){h1{color:#a8c6e8}}
 header p{margin:4px 0 0;color:var(--muted)}
-nav.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
-nav.toc a{background:var(--chip);color:var(--ink);text-decoration:none;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:600}
+/* Menu suspenso de ferramentas */
+.tools-menu{position:relative;display:flex;justify-content:center;margin-top:14px}
+#tools-button{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:13px 22px;min-height:52px;cursor:pointer;font-weight:800;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#tools-button .chev{transition:transform .2s ease;font-size:.85rem}
+#tools-button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+#tools-list{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(94vw,430px);max-height:min(72vh,560px);overflow:auto;background:var(--card);border:2px solid var(--chip);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:8px;z-index:50;text-align:left}
+#tools-list[hidden]{display:none}
+#tools-list a{display:block;text-decoration:none;color:var(--ink);border-radius:12px;padding:12px 14px;min-height:56px}
+#tools-list a:hover,#tools-list a:focus-visible{background:var(--chip)}
+#tools-list a b{display:block;font-size:1rem}
+#tools-list a span{display:block;color:var(--muted);font-size:.88rem;margin-top:1px}
+section.card{scroll-margin-top:18px}
 .card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .card h2{margin:0 0 10px;font-size:1.15rem}
 .hint{color:var(--muted);font-size:.92rem;margin:6px 0 0}
@@ -112,16 +122,26 @@ input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
 <main>
 <header>
   <div class="brand">
-    <img src="robin.svg" alt="Robin, o passarinho mascote do Canivete Suíço do Gio" width="68" height="68">
+    <img src="robin.svg" alt="Robin, o passarinho mascote do app" width="68" height="68">
     <h1>Canivete Suíço do Gio</h1>
   </div>
-  <p>O kit do músico no celular, com o Robin de mascote: ciclo das quintas, campo harmônico com graus, diagramas, metrônomo, afinador e mais.</p>
-  <nav class="toc" aria-label="Ferramentas">
-    <a href="#disco">Disco</a><a href="#campo">Acordes</a><a href="#escalas">Escalas</a>
-    <a href="#metronomo">Metrônomo</a><a href="#afinador">Afinador</a>
-    <a href="#transpor">Transpor</a><a href="#cifra">Cifra inteira</a>
-    <a href="#ouvido">Treino de ouvido</a><a href="#treino">Treino de graus</a>
-  </nav>
+  <p>Um kit gratuito de ferramentas para quem está aprendendo música — do ciclo das quintas ao afinador, direto no celular e sem precisar de conta. Compartilhe com quem toca com você. 🐦</p>
+  <div class="tools-menu">
+    <button id="tools-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-list">🧰 Ferramentas <span class="chev" aria-hidden="true">▾</span></button>
+    <nav id="tools-list" aria-label="Ferramentas do app" hidden>
+      <a href="#disco"><b>🎡 Ciclo das quintas</b><span>Gire o disco e veja os acordes de cada tom</span></a>
+      <a href="#campo"><b>🎸 Campo harmônico e diagramas</b><span>Os 7 acordes do tom, com desenho dos dedos</span></a>
+      <a href="#progressoes"><b>🔁 Progressões prontas</b><span>Sequências clássicas já traduzidas para o tom</span></a>
+      <a href="#capotraste"><b>📌 Capotraste</b><span>Desenhos confortáveis e a casa do capo</span></a>
+      <a href="#escalas"><b>🪜 Escala pentatônica</b><span>Maior e menor desenhadas no braço do violão</span></a>
+      <a href="#metronomo"><b>⏱️ Metrônomo</b><span>BPM, compasso, subdivisão e tap tempo</span></a>
+      <a href="#afinador"><b>🎤 Afinador</b><span>Afine pelo microfone do celular</span></a>
+      <a href="#transpor"><b>↕️ Transpor acordes</b><span>Mude uma sequência de tom em segundos</span></a>
+      <a href="#cifra"><b>📄 Transpor cifra inteira</b><span>Cole a cifra e transponha sem mexer na letra</span></a>
+      <a href="#ouvido"><b>👂 Treino de ouvido</b><span>Ouça dois acordes e adivinhe o grau</span></a>
+      <a href="#treino"><b>🎯 Treino de graus</b><span>Memorize o campo harmônico de cada tom</span></a>
+    </nav>
+  </div>
 </header>
 
 <section class="card" id="disco" aria-label="Disco do ciclo das quintas">
@@ -135,10 +155,10 @@ input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
     <div class="legend" id="degree-legend">
       Os selinhos mostram o <b>grau</b> de cada acorde neste tom — os 7 acesos são a “família” do tom, o resto apaga.
       <b>I</b> é a casa (tônica, repouso) · <b>V</b> é a tensão que pede pra voltar pra casa ·
-      <b>vi</b> é o menor emotivo, o coração das músicas de louvor · <b>IV</b> é o movimento suave que prepara o caminho ·
+      <b>vi</b> é o menor emotivo, presente em incontáveis músicas populares · <b>IV</b> é o movimento suave que prepara o caminho ·
       <b>ii</b> e <b>iii</b> são os menores de passagem · <b>vii°</b> é o diminuto, tensão máxima, quase sempre resolve no I.
     </div>
-    <p class="hint">Arraste o disco ou toque em um tom. Maiores por fora, menores relativos no meio, diminuto por dentro — igual ao disquinho físico. O tom no topo é a tônica (I); à esquerda fica o IV e à direita o V.</p>
+    <p class="hint">Arraste o disco ou toque em um tom. Maiores por fora, menores relativos no meio e diminuto por dentro. O tom no topo é a tônica (I); à esquerda fica o IV e à direita o V.</p>
   </div>
 </section>
 
@@ -155,12 +175,12 @@ input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
   </div>
 </section>
 
-<section class="card" aria-label="Progressões prontas">
+<section class="card" id="progressoes" aria-label="Progressões prontas">
   <h2>Progressões prontas neste tom</h2>
   <div id="progressions"></div>
 </section>
 
-<section class="card" aria-label="Capotraste">
+<section class="card" id="capotraste" aria-label="Capotraste">
   <h2>Capotraste</h2>
   <p class="hint">Desenhos confortáveis no violão para tocar neste tom, e em qual casa vai o capo. Capo 0 = sem capotraste.</p>
   <table>
@@ -249,9 +269,9 @@ input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
   <h2>Transpor cifra inteira</h2>
   <label for="cifra-input">Cole a cifra (acordes sobre a letra)</label>
   <textarea id="cifra-input" rows="8" spellcheck="false">C                G/B
-Ainda que a figueira
+Exemplo de cifra com
 Am               F
-não floresça, eu me alegrarei</textarea>
+acordes sobre a letra</textarea>
   <div class="row">
     <div>
       <label for="cifra-from">Tom de origem</label>
@@ -283,14 +303,14 @@ não floresça, eu me alegrarei</textarea>
 
 <section class="card" id="treino" aria-label="Modo treino de graus">
   <h2>Treino de graus 🎯</h2>
-  <p class="hint">Pra memorizar o ciclo nas sessões de estudo: responda qual é o acorde do grau sorteado.</p>
+  <p class="hint">Para memorizar o ciclo aos poucos: responda qual é o acorde do grau sorteado.</p>
   <div class="quiz-q" id="quiz-question"></div>
   <div class="quiz-opts" id="quiz-options"></div>
   <div class="score" id="quiz-score" aria-live="polite"></div>
   <p style="text-align:center"><button class="btn" id="quiz-next" type="button">Próxima pergunta</button></p>
 </section>
 
-<footer>Canivete Suíço do Gio, com o Robin de mascote 🐦 — feito para estudar teoria sem depender de sinal: depois de aberto uma vez, funciona offline. Adicione à tela inicial para instalar como app.</footer>
+<footer>Feito para músicos que estão começando — e para compartilhar com a banda, com os amigos e com quem mais estiver aprendendo. 🐦 Depois de aberto uma vez, funciona offline: adicione à tela inicial para instalar como app.</footer>
 </main>
 <script>
 "use strict";
@@ -321,8 +341,8 @@ const NOTE_PC = {C:0,"B#":0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,Fb:4,"E#":5,F:5,"F#"
 const STRING_PC = [4,9,2,7,11,4]; // E A D G B e (6ª -> 1ª corda)
 
 const PROGRESSIONS = [
-  {name:"Louvor clássico", degrees:[0,4,5,3]},
-  {name:"Pop / worship invertido", degrees:[5,3,0,4]},
+  {name:"Clássica pop", degrees:[0,4,5,3]},
+  {name:"Pop invertida", degrees:[5,3,0,4]},
   {name:"Cadência perfeita preparada", degrees:[1,4,0]},
   {name:"Doo-wop / anos 50", degrees:[0,5,3,4]},
   {name:"Andaluz menor (começa no vi)", degrees:[5,4,3,4]},
@@ -717,7 +737,7 @@ function sector(cx,cy,r0,r1,a0,a1){
   const [x0,y0]=polar(cx,cy,r1,a0),[x1,y1]=polar(cx,cy,r1,a1),[x2,y2]=polar(cx,cy,r0,a1),[x3,y3]=polar(cx,cy,r0,a0);
   return `M${x0} ${y0} A${r1} ${r1} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 0 0 ${x3} ${y3} Z`;
 }
-// Anéis do disco: maior fora, menor relativo no meio, diminuto dentro (como o disquinho físico).
+// Anéis do disco: maior fora, menor relativo no meio, diminuto dentro.
 // pcOffset/quality identificam o acorde do segmento para casar com o grau no tom selecionado.
 const RINGS = [
   {r0:136,r1:192,fill:"var(--major)",text:"#fff",size:27,label:k=>k.field[0],badgeR:146,pcOffset:0,quality:"maj"},
@@ -1222,6 +1242,25 @@ document.getElementById("quiz-next").addEventListener("click",newQuiz);
 
 /* ---------- Início + PWA ---------- */
 buildDisk(); render(); renderTranspose(); renderCifra(); newQuiz(); newEar();
+/* ---------- Menu suspenso de ferramentas ---------- */
+(function(){
+  const btn=document.getElementById("tools-button");
+  const list=document.getElementById("tools-list");
+  if(!btn||!list) return;
+  function setOpen(open){
+    list.hidden=!open;
+    btn.setAttribute("aria-expanded",open?"true":"false");
+  }
+  btn.addEventListener("click",()=>setOpen(list.hidden));
+  list.addEventListener("click",ev=>{ if(ev.target.closest("a")) setOpen(false); });
+  document.addEventListener("click",ev=>{
+    if(!list.hidden && !ev.target.closest(".tools-menu")) setOpen(false);
+  });
+  document.addEventListener("keydown",ev=>{
+    if(ev.key==="Escape" && !list.hidden){ setOpen(false); btn.focus(); }
+  });
+})();
+
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

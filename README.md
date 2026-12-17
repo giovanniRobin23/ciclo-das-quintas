@@ -1,6 +1,6 @@
 # 🐦 Canivete Suíço do Gio
 
-Um kit gratuito de ferramentas para músicos iniciantes e intermediários, direto no celular e sem precisar de conta — do ciclo das quintas ao afinador, com o **Robin** (passarinho de peito vermelho e palheta na asa) de mascote. App de arquivo único, sem backend e sem dependências, pensado para celular, para compartilhar com amigos músicos e para funcionar offline depois de aberto uma vez. Use o menu **Ferramentas** no topo para pular direto para cada recurso.
+Um kit gratuito de ferramentas para músicos iniciantes e intermediários, direto no celular e sem precisar de conta — do ciclo das quintas ao afinador, com o **Robin** (passarinho de peito vermelho e palheta na asa) de mascote. App de arquivo único, sem backend e sem dependências, pensado para celular, para compartilhar com amigos músicos e para funcionar offline depois de aberto uma vez. Use o menu **Ferramentas**, sempre visível no canto superior direito, para pular direto para cada recurso de qualquer ponto da página.
 
 > O repositório e a URL se chamam `ciclo-das-quintas` — é o endereço público do app, pode compartilhar à vontade.
 
